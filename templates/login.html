@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+
+{% block content %}
+<style>
+    .login-container {
+        min-height: 90vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(135deg, #89f7fe, #66a6ff);
+    }
+
+    .login-card {
+        background: #fff;
+        padding: 30px;
+        border-radius: 15px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        width: 100%;
+        max-width: 400px;
+        animation: fadeIn 0.6s ease-in-out;
+    }
+
+    .login-card h2 {
+        text-align: center;
+        margin-bottom: 20px;
+        font-weight: 600;
+    }
+
+    .login-card form p {
+        margin-bottom: 15px;
+    }
+
+    .login-card input {
+        width: 100%;
+        padding: 10px;
+        border-radius: 8px;
+        border: 1px solid #ccc;
+        outline: none;
+        transition: 0.3s;
+    }
+
+    .login-card input:focus {
+        border-color: #28a745;
+        box-shadow: 0 0 5px rgba(40,167,69,0.3);
+    }
+
+    .btn-custom {
+        width: 100%;
+        padding: 10px;
+        border-radius: 8px;
+        background: #28a745;
+        color: white;
+        border: none;
+        transition: 0.3s;
+        font-weight: 500;
+    }
+
+    .btn-custom:hover {
+        background: #1e7e34;
+    }
+
+    .signup-text {
+        text-align: center;
+        margin-top: 15px;
+    }
+
+    .signup-text a {
+        text-decoration: none;
+        font-weight: 500;
+        color: #28a745;
+    }
+
+    .signup-text a:hover {
+        text-decoration: underline;
+    }
+
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+</style>
+
+<div class="login-container">
+    <div class="login-card">
+        <h2>Welcome Back 👋</h2>
+
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+
+            <button type="submit" class="btn-custom">Login</button>
+        </form>
+
+        <p class="signup-text">
+            Don't have an account?
+            <a href="{% url 'signup' %}">Signup here</a>
+        </p>
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,181 @@
+{% extends "base.html" %}
+
+{% block content %}
+<style>
+    .task-container {
+        min-height: 90vh;
+        background: linear-gradient(135deg, #84fab0, #8fd3f4);
+        padding: 30px;
+    }
+
+    .task-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+    }
+
+    .task-header h2 {
+        margin: 0;
+        font-weight: 600;
+    }
+
+    .btn-add {
+        padding: 8px 15px;
+        border-radius: 8px;
+        background: #28a745;
+        color: white;
+        border: none;
+        text-decoration: none;
+        transition: 0.3s;
+        font-weight: 500;
+    }
+
+    .btn-add:hover {
+        background: #1e7e34;
+    }
+
+    .task-list {
+        list-style: none;
+        padding: 0;
+    }
+
+    .task-item {
+        background: #fff;
+        margin-bottom: 15px;
+        padding: 15px;
+        border-radius: 12px;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        transition: 0.3s;
+    }
+
+    .task-item:hover {
+        transform: translateY(-3px);
+    }
+
+    .task-info {
+        max-width: 70%;
+    }
+
+    .task-info strong {
+        display: block;
+        font-size: 18px;
+    }
+
+    .task-info small {
+        color: #666;
+    }
+
+    .badge {
+        margin-left: 10px;
+        padding: 5px 10px;
+        border-radius: 6px;
+        font-size: 12px;
+    }
+
+    .badge-success {
+        background: #28a745;
+        color: white;
+    }
+
+    .badge-pending {
+        background: #6c757d;
+        color: white;
+    }
+
+    .task-actions a {
+        text-decoration: none;
+    }
+
+    .task-actions button {
+        margin-left: 5px;
+        padding: 6px 10px;
+        border: none;
+        border-radius: 6px;
+        font-size: 13px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .btn-detail {
+        background: #17a2b8;
+        color: white;
+    }
+
+    .btn-detail:hover {
+        background: #117a8b;
+    }
+
+    .btn-edit {
+        background: #ffc107;
+        color: #000;
+    }
+
+    .btn-edit:hover {
+        background: #d39e00;
+    }
+
+    .btn-delete {
+        background: #dc3545;
+        color: white;
+    }
+
+    .btn-delete:hover {
+        background: #b02a37;
+    }
+
+    .empty {
+        text-align: center;
+        background: #fff;
+        padding: 20px;
+        border-radius: 10px;
+        color: #555;
+    }
+</style>
+
+<div class="task-container">
+
+    <div class="task-header">
+        <h2>Your Tasks 📋</h2>
+        <a href="{% url 'task-create' %}" class="btn-add">+ Add Task</a>
+    </div>
+
+    <ul class="task-list">
+        {% for task in tasks %}
+            <li class="task-item">
+                
+                <div class="task-info">
+                    <strong>{{ task.title }}</strong>
+                    <small>{{ task.description }}</small>
+
+                    {% if task.completed %}
+                        <span class="badge badge-success">Done</span>
+                    {% else %}
+                        <span class="badge badge-pending">Pending</span>
+                    {% endif %}
+                </div>
+
+                <div class="task-actions">
+                    <a href="{% url 'task_detail' task.pk %}">
+                        <button class="btn-detail">Detail</button>
+                    </a>
+                    <a href="{% url 'task-updation' task.pk %}">
+                        <button class="btn-edit">Edit</button>
+                    </a>
+                    <a href="{% url 'task-delete' task.pk %}">
+                        <button class="btn-delete">Delete</button>
+                    </a>
+                </div>
+
+            </li>
+        {% empty %}
+            <li class="empty">No tasks found 😔</li>
+        {% endfor %}
+    </ul>
+
+</div>
+
+{% endblock %}

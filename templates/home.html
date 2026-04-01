@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<style>
+    .hero {
+        background: linear-gradient(135deg, #4facfe, #00f2fe);
+        color: white;
+        padding: 80px 20px;
+        border-radius: 15px;
+        margin-top: 20px;
+    }
+
+    .feature-box {
+        background: #ffffff;
+        border-radius: 12px;
+        padding: 20px;
+        margin: 10px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        transition: 0.3s;
+    }
+
+    .feature-box:hover {
+        transform: translateY(-5px);
+    }
+
+    .cta-btn {
+        padding: 10px 25px;
+        border-radius: 25px;
+        font-weight: bold;
+    }
+</style>
+
+<div class="container">
+
+    <!-- Hero Section -->
+    <div class="hero text-center">
+        <h1 class="display-4 fw-bold">Welcome to ToDo App 🚀</h1>
+        <p class="lead mt-3">
+            Organize your daily tasks, stay productive, and never miss anything important.
+        </p>
+
+        <a href="/tasks" class="btn btn-light mt-3 cta-btn">View Tasks</a>
+        <a href="/add" class="btn btn-dark mt-3 cta-btn">Add Task</a>
+    </div>
+
+    <!-- Features Section -->
+    <div class="row text-center mt-5">
+
+        <div class="col-md-4">
+            <div class="feature-box">
+                <h4>📝 Easy Task Management</h4>
+                <p>Add, edit, and delete tasks quickly with a clean interface.</p>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="feature-box">
+                <h4>🔐 Secure Login</h4>
+                <p>Your tasks are محفوظ with authentication and user privacy.</p>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="feature-box">
+                <h4>⚡ Fast & Simple</h4>
+                <p>Minimal design ensures smooth and fast performance.</p>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Extra Section -->
+    <div class="text-center mt-5">
+        <h3>Start Managing Your Day Better 💡</h3>
+        <p>Join now and take control of your productivity.</p>
+
+        <a href="/register" class="btn btn-primary cta-btn mt-2">Get Started</a>
+    </div>
+
+</div>
+
+{% endblock %}
